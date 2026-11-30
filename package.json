@@ -1,0 +1,11 @@
+{
+  "name": "ai-agent-soal-offline",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "node-llama-cpp": "^3.0.0"
+  },
+  "scripts": {
+    "start": "node agent.js"
+  }
+}
