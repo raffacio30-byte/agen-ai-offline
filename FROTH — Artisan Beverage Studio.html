@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>FROTH — Artisan Beverage Studio</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #140B06;
+            --bg-secondary: #221209;
+            --accent: #F4A261;
+            --accent-glow: rgba(244, 162, 97, 0.34);
+            --text-muted: #D8BFA8;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            background-color: var(--bg-primary);
+            color: #FAF6F2;
+            transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ambient Dynamic Background Stage */
+        #ambient-backdrop {
+            background:
+                radial-gradient(circle at 50% 34%, var(--accent-glow) 0%, transparent 56%),
+                radial-gradient(circle at 15% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+                linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Ultra-Seamless Photo Dissolve (Hero Product) */
+        .seamless-drink-mask {
+            -webkit-mask-image:
+                radial-gradient(ellipse 68% 72% at 50% 48%, #000 50%, rgba(0,0,0,0.65) 72%, transparent 96%),
+                linear-gradient(180deg, transparent 0%, #000 10%, #000 78%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                radial-gradient(ellipse 68% 72% at 50% 48%, #000 50%, rgba(0,0,0,0.65) 72%, transparent 96%),
+                linear-gradient(180deg, transparent 0%, #000 10%, #000 78%, transparent 100%);
+            mask-composite: intersect;
+        }
+
+        /* Seamless Menu Card Photo Dissolve */
+        .seamless-card-mask {
+            -webkit-mask-image:
+                radial-gradient(ellipse 76% 78% at 50% 46%, #000 54%, rgba(0,0,0,0.5) 78%, transparent 98%),
+                linear-gradient(180deg, transparent 0%, #000 8%, #000 76%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                radial-gradient(ellipse 76% 78% at 50% 46%, #000 54%, rgba(0,0,0,0.5) 78%, transparent 98%),
+                linear-gradient(180deg, transparent 0%, #000 8%, #000 76%, transparent 100%);
+            mask-composite: intersect;
+        }
+
+        /* Idle Levitation Animation */
+        @keyframes heroFloat {
+            0%, 100% {
+                transform: translate3d(0, 0px, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(0, -14px, 0) rotate(1.1deg);
+            }
+        }
+
+        .animate-levitate {
+            animation: heroFloat 5.6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Counter-Rotating Orbital Rings */
+        @keyframes orbitSpinCW {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes orbitSpinCCW {
+            from { transform: translate(-50%, -50%) rotate(360deg); }
+            to { transform: translate(-50%, -50%) rotate(0deg); }
+        }
+
+        .orbit-ring-cw {
+            animation: orbitSpinCW 34s linear infinite;
+        }
+
+        .orbit-ring-ccw {
+            animation: orbitSpinCCW 46s linear infinite;
+        }
+
+        /* Periodic Diagonal Specular Light Sweep */
+        @keyframes specularSweep {
+            0%, 62% {
+                transform: translateX(-160%) skewX(-24deg);
+                opacity: 0;
+            }
+            74% {
+                opacity: 0.65;
+            }
+            88%, 100% {
+                transform: translateX(220%) skewX(-24deg);
+                opacity: 0;
+            }
+        }
+
+        .specular-beam {
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.08) 35%,
+                rgba(255, 255, 255, 0.45) 50%,
+                rgba(255, 255, 255, 0.08) 65%,
+                transparent 100%
+            );
+            animation: specularSweep 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        /* Bokeh Floating Particles */
+        @keyframes bokehPulse {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+            50% { transform: translateY(-18px) scale(1.22); opacity: 0.78; }
+        }
+
+        .bokeh-dot {
+            animation: bokehPulse 7s ease-in-out infinite;
+        }
+
+        /* Section Scroll Reveal: Fade-In & Spring Pop-In */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(24px);
+            transition:
+                opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .scroll-fade.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-pop {
+            opacity: 0;
+            transform: translateY(36px) scale(0.92);
+            filter: blur(5px);
+            transition:
+                opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.86s cubic-bezier(0.34, 1.48, 0.64, 1),
+                filter 0.68s ease-out;
+            will-change: opacity, transform, filter;
+        }
+
+        .scroll-pop.is-revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0px);
+        }
+
+        /* Mobile 9:16 Portrait Optimization */
+        @media (max-width: 640px) {
+            body {
+                padding-bottom: 5.25rem;
+            }
+            #hero-stage {
+                max-width: 285px;
+                aspect-ratio: 9 / 11;
+            }
+            #hero-watermark {
+                font-size: 26vw;
+                top: -18%;
+            }
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Custom Scrollbar for Cart */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Ambient Dynamic Gradient Layer -->
+    <div id="ambient-backdrop" class="fixed inset-0 -z-20 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         HEADER / NAVIGATION BAR
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-black/25 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+                <span class="w-9 h-9 rounded-full flex items-center justify-center font-display font-extrabold text-sm tracking-tighter text-black transition-transform duration-300 group-hover:scale-105"
+                      style="background-color: var(--accent);">
+                    F.
+                </span>
+                <div class="flex flex-col">
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-[0.2em] text-white leading-none">
+                        FROTH
+                    </span>
+                    <span class="text-[9px] uppercase tracking-[0.28em] text-white/50 mt-0.5 hidden sm:block">
+                        Artisan Beverage Studio
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-white/75">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#promo" class="hover:text-white transition-colors flex items-center gap-1.5">
+                    Promo
+                    <span class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider rounded-full text-black"
+                          style="background-color: var(--accent);">Hot</span>
+                </a>
+                <a href="#events" class="hover:text-white transition-colors">Events</a>
+                <a href="#craft" class="hover:text-white transition-colors">Our Craft</a>
+                <a href="#menu" class="hover:text-white transition-colors">Menu</a>
+            </nav>
+
+            <!-- Right Controls: Currency Switcher + Cart + Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- IDR / USD Toggle -->
+                <div class="glass-pill rounded-full p-1 flex items-center text-xs font-semibold" role="group" aria-label="Pilih Mata Uang">
+                    <button type="button" id="btn-curr-idr" data-action="set-currency" data-currency="IDR"
+                            class="px-2.5 py-1 rounded-full transition-all duration-300 bg-white text-black shadow-sm">
+                        IDR
+                    </button>
+                    <button type="button" id="btn-curr-usd" data-action="set-currency" data-currency="USD"
+                            class="px-2.5 py-1 rounded-full transition-all duration-300 text-white/70 hover:text-white">
+                        USD
+                    </button>
+                </div>
+
+                <!-- Cart Button -->
+                <button type="button" data-action="toggle-cart" data-open="true"
+                        class="relative glass-pill hover:bg-white/15 active:scale-95 transition-all rounded-full px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
+                    <i data-lucide="shopping-bag" class="w-4 h-4" style="color: var(--accent);"></i>
+                    <span class="hidden sm:inline">Pesanan</span>
+                    <span id="cart-count-badge"
+                          class="min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold flex items-center justify-center text-black"
+                          style="background-color: var(--accent);">
+                        0
+                    </span>
+                </button>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button type="button" id="mobile-menu-btn" data-action="toggle-mobile-nav"
+                        class="lg:hidden glass-pill hover:bg-white/15 active:scale-95 transition-all rounded-full p-2.5 text-white"
+                        aria-label="Menu Navigasi">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-white/10 bg-[#120D0A]/95 backdrop-blur-2xl px-4 py-4">
+            <div class="flex flex-col gap-2 text-sm font-semibold">
+                <a href="#home" data-action="close-mobile-nav" class="px-4 py-2.5 rounded-2xl hover:bg-white/10 text-white flex items-center justify-between">
+                    <span>Home</span>
+                    <i data-lucide="home" class="w-4 h-4 text-white/50"></i>
+                </a>
+                <a href="#promo" data-action="close-mobile-nav" class="px-4 py-2.5 rounded-2xl hover:bg-white/10 text-white flex items-center justify-between">
+                    <span class="flex items-center gap-2">
+                        Promo Spesial
+                        <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full text-black" style="background-color: var(--accent);">20% OFF</span>
+                    </span>
+                    <i data-lucide="ticket" class="w-4 h-4 text-white/50"></i>
+                </a>
+                <a href="#events" data-action="close-mobile-nav" class="px-4 py-2.5 rounded-2xl hover:bg-white/10 text-white flex items-center justify-between">
+                    <span>Events &amp; Tasting</span>
+                    <i data-lucide="calendar" class="w-4 h-4 text-white/50"></i>
+                </a>
+                <a href="#craft" data-action="close-mobile-nav" class="px-4 py-2.5 rounded-2xl hover:bg-white/10 text-white flex items-center justify-between">
+                    <span>Our Craft</span>
+                    <i data-lucide="sparkles" class="w-4 h-4 text-white/50"></i>
+                </a>
+                <a href="#menu" data-action="close-mobile-nav" class="px-4 py-2.5 rounded-2xl hover:bg-white/10 text-white flex items-center justify-between">
+                    <span>Menu Lengkap</span>
+                    <i data-lucide="cup-soda" class="w-4 h-4 text-white/50"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT
+    ====================================================================== -->
+    <main>
+        <!-- =================================================================
+             1. HERO SHOWCASE & DRINK CUSTOMIZER (HOME)
+        ================================================================== -->
+        <section id="home" class="relative min-h-[calc(100vh-5rem)] flex items-center py-6 sm:py-12 lg:py-16 overflow-hidden">
+            <!-- Giant Dynamic Watermark Text -->
+            <div class="pointer-events-none select-none absolute inset-0 flex items-start sm:items-center justify-center pt-10 sm:pt-0 overflow-hidden">
+                <span id="hero-watermark"
+                      class="font-display font-extrabold text-[24vw] sm:text-[22vw] lg:text-[16vw] uppercase tracking-tighter text-white/[0.04] whitespace-nowrap transition-all duration-700">
+                    PEACH TEA
+                </span>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-6 items-center">
+
+                    <!-- LEFT COLUMN (4 Cols): Editorial Story & Drink Specs -->
+                    <div class="lg:col-span-4 space-y-4 sm:space-y-5 text-center lg:text-left order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em]"
+                             style="color: var(--accent);">
+                            <span class="w-1.5 h-1.5 rounded-full animate-ping" style="background-color: var(--accent);"></span>
+                            <span id="hero-category-tag">BOTANICAL INFUSION</span>
+                        </div>
+
+                        <div class="space-y-1.5 sm:space-y-2">
+                            <h1 id="hero-title" class="font-display font-extrabold text-3xl sm:text-5xl xl:text-6xl tracking-tight leading-[1.06] text-white">
+                                Peach Tea
+                            </h1>
+                            <p id="hero-subtitle" class="font-serif italic text-base sm:text-xl text-white/80">
+                                Sun-Ripened White Peach &amp; Oolong Mist
+                            </p>
+                        </div>
+
+                        <p id="hero-description" class="text-xs sm:text-base leading-relaxed text-white/70 max-w-md mx-auto lg:mx-0">
+                            Seduhan teh oolong dataran tinggi yang dikocok dingin bersama nektar persik matang, menghasilkan lapisan micro-foam lembut dengan aroma floral yang segar.
+                        </p>
+
+                        <!-- Tasting Notes Pills -->
+                        <div id="hero-notes" class="flex flex-wrap justify-center lg:justify-start gap-1.5 sm:gap-2 pt-0.5">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-white/80">White Peach</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-white/80">Roasted Oolong</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-white/80">Velvet Foam</span>
+                        </div>
+
+                        <!-- Base Price Display -->
+                        <div class="pt-1 sm:pt-2 flex items-baseline justify-center lg:justify-start gap-2.5">
+                            <span class="text-[11px] uppercase tracking-widest text-white/50">Mulai dari</span>
+                            <span id="hero-base-price" class="font-display font-extrabold text-2xl sm:text-3xl" style="color: var(--accent);">
+                                Rp 32.000
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- CENTER COLUMN (4 Cols): Interactive 3D Stage & Seamless Photo Dissolve -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2 relative">
+                        <!-- Interactive Drag / Tilt Stage -->
+                        <div id="hero-stage"
+                             class="relative w-full max-w-[330px] sm:max-w-[390px] aspect-[4/5] flex items-center justify-center select-none cursor-grab active:cursor-grabbing touch-pan-y">
+
+                            <!-- Counter-Rotating Orbital Rings -->
+                            <div class="orbit-ring-cw pointer-events-none absolute left-1/2 top-1/2 w-[78%] aspect-square rounded-full border border-dashed border-white/15"></div>
+                            <div class="orbit-ring-ccw pointer-events-none absolute left-1/2 top-1/2 w-[94%] aspect-square rounded-full border border-white/[0.08]"></div>
+
+                            <!-- Soft Bokeh Particles -->
+                            <span class="bokeh-dot pointer-events-none absolute top-[14%] left-[18%] w-3 h-3 rounded-full blur-[1px]"
+                                  style="background-color: var(--accent);"></span>
+                            <span class="bokeh-dot pointer-events-none absolute bottom-[22%] right-[16%] w-4 h-4 rounded-full blur-[2px]"
+                                  style="background-color: var(--accent); animation-delay: 2s;"></span>
+                            <span class="bokeh-dot pointer-events-none absolute top-[28%] right-[14%] w-2 h-2 rounded-full bg-white/50"
+                                  style="animation-delay: 3.5s;"></span>
+
+                            <!-- Atmospheric Radial Glow Behind Drink -->
+                            <div id="hero-stage-glow"
+                                 class="pointer-events-none absolute inset-6 rounded-full blur-3xl opacity-65 transition-all duration-700"
+                                 style="background: radial-gradient(circle, var(--accent) 0%, transparent 70%);"></div>
+
+                            <!-- HTML5 Physics Canvas (Droplets & Warm Steam) -->
+                            <canvas id="physics-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+
+                            <!-- 3D Parallax & Carousel Slide Wrapper -->
+                            <div id="hero-tilt-wrapper" class="relative w-[84%] h-[88%] flex items-center justify-center transition-transform duration-200 ease-out will-change-transform z-10">
+                                <div id="hero-slide-track" class="relative w-full h-full flex items-center justify-center animate-levitate">
+                                    <!-- Layer 1: Blurred Screen Glow Duplicate for Ultra-Seamless Dissolve -->
+                                    <img id="hero-drink-blur"
+                                         src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85"
+                                         alt=""
+                                         aria-hidden="true"
+                                         class="seamless-drink-mask pointer-events-none absolute inset-0 w-full h-full object-contain scale-110 blur-2xl opacity-55 mix-blend-screen transition-opacity duration-500">
+
+                                    <!-- Layer 2: Crisp High-Res Product Photograph with Feathered Edge Mask -->
+                                    <img id="hero-drink-img"
+                                         src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85"
+                                         alt="Peach Tea"
+                                         draggable="false"
+                                         class="seamless-drink-mask relative w-full h-full object-contain drop-shadow-[0_28px_38px_rgba(0,0,0,0.65)] transition-transform duration-300">
+
+                                    <!-- Layer 3: Periodic Diagonal Specular Light Sweep -->
+                                    <div class="seamless-drink-mask pointer-events-none absolute inset-0 overflow-hidden">
+                                        <div class="specular-beam w-1/3 h-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Atmospheric Color Mist -->
+                            <div class="pointer-events-none absolute inset-x-4 bottom-0 h-24 blur-2xl opacity-80 transition-colors duration-700"
+                                 style="background: linear-gradient(to top, var(--bg-primary) 15%, transparent 100%);"></div>
+
+                            <!-- Left / Right Carousel Arrow Buttons -->
+                            <button type="button" data-action="prev-drink"
+                                    aria-label="Minuman Sebelumnya"
+                                    class="absolute left-0 sm:-left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full glass-pill hover:bg-white/20 active:scale-90 transition-all flex items-center justify-center text-white shadow-lg">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </button>
+                            <button type="button" data-action="next-drink"
+                                    aria-label="Minuman Berikutnya"
+                                    class="absolute right-0 sm:-right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full glass-pill hover:bg-white/20 active:scale-90 transition-all flex items-center justify-center text-white shadow-lg">
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Swipe Hint -->
+                        <p class="text-[11px] uppercase tracking-[0.22em] text-white/40 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i>
+                            Geser atau klik gelas
+                        </p>
+
+                        <!-- Thumbnail Selector Strip (Scrollable on narrow 9:16 screens) -->
+                        <div id="hero-thumbnails" class="mt-2 sm:mt-3 flex items-center justify-center gap-2 sm:gap-3 z-20 max-w-full overflow-x-auto py-1 px-2">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN (4 Cols): Interactive Drink Customizer ("MAKE IT YOURS") -->
+                    <div id="customizer-panel" class="lg:col-span-4 order-3">
+                        <div class="glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-[0.24em]" style="color: var(--accent);">
+                                        Bespoke Barista Bar
+                                    </span>
+                                    <h2 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">
+                                        MAKE IT YOURS
+                                    </h2>
+                                </div>
+                                <span class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70">
+                                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+
+                            <!-- 1. Ukuran (Size) -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-white/75 uppercase tracking-wider">Ukuran</span>
+                                    <span id="custom-size-label" class="text-white/50">16 oz (Regular)</span>
+                                </div>
+                                <div id="size-options" class="grid grid-cols-3 gap-2">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- 2. Base / Susu -->
+                            <div class="space-y-2">
+                                <span class="block text-xs font-semibold text-white/75 uppercase tracking-wider">Base / Pilihan Susu</span>
+                                <div id="base-options" class="grid grid-cols-2 gap-2">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- 3. Tingkat Kemanisan -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-white/75 uppercase tracking-wider">Tingkat Kemanisan</span>
+                                    <span id="sweetness-label" style="color: var(--accent);">100% Normal</span>
+                                </div>
+                                <div id="sweetness-options" class="grid grid-cols-5 gap-1.5">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- 4. Extra Topping (Multi-select) -->
+                            <div class="space-y-2">
+                                <span class="block text-xs font-semibold text-white/75 uppercase tracking-wider">Extra Topping</span>
+                                <div id="topping-options" class="flex flex-wrap gap-2">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Total & Add to Cart CTA -->
+                            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="block text-[10px] uppercase tracking-widest text-white/50">Total Racikan</span>
+                                    <span id="custom-total-price" class="font-display font-extrabold text-xl sm:text-2xl text-white">
+                                        Rp 37.000
+                                    </span>
+                                </div>
+                                <button type="button" data-action="add-hero-cart"
+                                        class="flex-1 py-3.5 px-5 rounded-full font-display font-bold text-sm text-black shadow-lg hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
+                                        style="background-color: var(--accent);">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Tambah ke Pesanan</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. SPECIAL OFFERS & PROMO SECTION (#promo)
+        ================================================================== -->
+        <section id="promo" class="py-16 sm:py-24 border-t border-white/10 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="scroll-fade flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.26em]" style="color: var(--accent);">
+                            Exclusive Privileges
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mt-1.5">
+                            Special Offers &amp; Promo
+                        </h2>
+                    </div>
+                    <p class="text-sm text-white/65 max-w-md">
+                        Salin kode voucher pilihanmu dan gunakan langsung di keranjang pesanan untuk menikmati potongan harga atau gratis topping artisan.
+                    </p>
+                </div>
+
+                <!-- 3 Promo Cards Grid -->
+                <div id="promo-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. EVENTS & TASTING LAB SECTION (#events)
+        ================================================================== -->
+        <section id="events" class="py-16 sm:py-24 border-t border-white/10 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="scroll-fade flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.26em]" style="color: var(--accent);">
+                            Community &amp; Workshops
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mt-1.5">
+                            Events &amp; Tasting Lab
+                        </h2>
+                    </div>
+                    <p class="text-sm text-white/65 max-w-md">
+                        Ikuti sesi eksplorasi rasa bersama head mixologist dan roaster kami di studio FROTH. Kuota terbatas setiap minggunya.
+                    </p>
+                </div>
+
+                <!-- 3 Events Grid -->
+                <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. BRAND STORY & ANIMATED METRICS (#craft)
+        ================================================================== -->
+        <section id="craft" class="py-20 sm:py-28 border-t border-white/10 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center space-y-5 mb-14 scroll-fade">
+                    <span class="text-xs font-bold uppercase tracking-[0.28em]" style="color: var(--accent);">
+                        Our Philosophy
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
+                        Setiap Tegukan Dirancang Sebagai Spektrum Warna &amp; Tekstur.
+                    </h2>
+                    <p class="text-sm sm:text-base text-white/70 leading-relaxed">
+                        FROTH dimulai dari satu pertanyaan sederhana: bagaimana kalau minuman dingin terasa seperti sebuah karya seni visual? Setiap varian kami seduh segar dari daun teh pilihan dan biji kopi single-origin, lalu diaerasi hingga menghasilkan micro-foam selembut sutra.
+                    </p>
+                </div>
+
+                <!-- 3 Metrics Cards with Spring Pop-In + easeOutExpo Count-Up -->
+                <div id="craft-metrics-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <!-- Metric 1 -->
+                    <div class="craft-metric-card opacity-0 translate-y-10 scale-90 glass-panel rounded-3xl p-8 text-center space-y-2 transition-all duration-700"
+                         style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+                        <div class="font-display font-extrabold text-5xl sm:text-6xl tracking-tight" style="color: var(--accent);">
+                            <span class="count-up-num" data-target="4" data-pad="2" data-suffix="">00</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Signature Beverages</h3>
+                        <p class="text-xs text-white/60">Empat karakter rasa utama dengan profil aroma &amp; warna unik.</p>
+                    </div>
+
+                    <!-- Metric 2 -->
+                    <div class="craft-metric-card opacity-0 translate-y-10 scale-90 glass-panel rounded-3xl p-8 text-center space-y-2 transition-all duration-700 delay-150"
+                         style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+                        <div class="font-display font-extrabold text-5xl sm:text-6xl tracking-tight" style="color: var(--accent);">
+                            <span class="count-up-num" data-target="100" data-pad="0" data-suffix="%">0%</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Freshly Brewed</h3>
+                        <p class="text-xs text-white/60">Diseduh langsung saat dipesan tanpa konsentrat buatan.</p>
+                    </div>
+
+                    <!-- Metric 3 -->
+                    <div class="craft-metric-card opacity-0 translate-y-10 scale-90 glass-panel rounded-3xl p-8 text-center space-y-2 transition-all duration-700 delay-300"
+                         style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+                        <div class="font-display font-extrabold text-5xl sm:text-6xl tracking-tight" style="color: var(--accent);">
+                            <span class="count-up-num" data-target="90" data-pad="0" data-suffix="s">0s</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Average Craft Time</h3>
+                        <p class="text-xs text-white/60">Presisi aerasi cepat untuk menjaga suhu dingin &amp; busa optimal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. OUR MENU & SCROLL-LINKED BUTTERY GRID (#menu)
+        ================================================================== -->
+        <section id="menu" class="py-20 sm:py-28 border-t border-white/10 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Scroll-Linked Header -->
+                <div id="menu-header-lerp" class="text-center max-w-2xl mx-auto space-y-3 mb-10 will-change-transform">
+                    <span class="text-xs font-bold uppercase tracking-[0.28em]" style="color: var(--accent);">
+                        Curated Collection
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
+                        OUR MENU
+                    </h2>
+                    <p class="text-sm text-white/65">
+                        Pilih kategori favoritmu, klik untuk mempratinjau di panggung utama, atau tambahkan langsung ke keranjang.
+                    </p>
+                </div>
+
+                <!-- Scroll-Linked Filter Bar -->
+                <div id="menu-filter-lerp" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 will-change-transform">
+                    <button type="button" data-action="filter-menu" data-filter="ALL"
+                            class="menu-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-white text-black shadow-md">
+                        ALL
+                    </button>
+                    <button type="button" data-action="filter-menu" data-filter="TEA"
+                            class="menu-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all glass-pill text-white/75 hover:text-white">
+                        TEA
+                    </button>
+                    <button type="button" data-action="filter-menu" data-filter="BOBA"
+                            class="menu-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all glass-pill text-white/75 hover:text-white">
+                        BOBA
+                    </button>
+                    <button type="button" data-action="filter-menu" data-filter="COFFEE"
+                            class="menu-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all glass-pill text-white/75 hover:text-white">
+                        COFFEE
+                    </button>
+                </div>
+
+                <!-- Menu Cards Grid -->
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="border-t border-white/10 py-12 bg-black/30">
+        <div class="scroll-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full flex items-center justify-center font-display font-extrabold text-xs text-black"
+                      style="background-color: var(--accent);">F.</span>
+                <div>
+                    <p class="font-display font-bold text-sm tracking-[0.2em] text-white">FROTH</p>
+                    <p class="text-xs text-white/50">Artisan Cold-Crafted &amp; Aerated Beverages</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs text-white/60">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#promo" class="hover:text-white transition-colors">Promo</a>
+                <a href="#events" class="hover:text-white transition-colors">Events</a>
+                <a href="#craft" class="hover:text-white transition-colors">Our Craft</a>
+                <a href="#menu" class="hover:text-white transition-colors">Menu</a>
+            </div>
+            <p class="text-xs text-white/40">&copy; 2026 FROTH Beverage Studio.</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         SLIDE-OVER SHOPPING CART DRAWER
+    ====================================================================== -->
+    <div id="cart-backdrop" data-action="toggle-cart" data-open="false"
+         class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <aside id="cart-drawer"
+           aria-label="Keranjang Belanja"
+           class="fixed top-0 right-0 h-full w-full max-w-md bg-[#120D0A]/95 border-l border-white/15 backdrop-blur-2xl z-50 translate-x-full transition-transform duration-500 ease-out flex flex-col shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.24em]" style="color: var(--accent);">
+                    Your Order Bag
+                </span>
+                <h3 class="font-display font-extrabold text-xl text-white">Pesanan Kamu</h3>
+            </div>
+            <button type="button" data-action="toggle-cart" data-open="false"
+                    class="w-9 h-9 rounded-full glass-pill hover:bg-white/15 flex items-center justify-center text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Promo Voucher Box + Checkout Summary -->
+        <div class="p-6 border-t border-white/10 bg-black/40 space-y-4">
+            <!-- Promo Input -->
+            <div class="space-y-2">
+                <div class="flex gap-2">
+                    <input id="cart-promo-input" type="text" placeholder="Kode promo (cth: FROTH20)"
+                           class="flex-1 px-4 py-2.5 rounded-full bg-white/5 border border-white/15 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/40 uppercase">
+                    <button type="button" data-action="apply-promo-input"
+                            class="px-4 py-2.5 rounded-full text-xs font-bold bg-white/15 hover:bg-white/25 text-white transition-colors">
+                        Terapkan
+                    </button>
+                </div>
+                <div id="active-promo-pill" class="hidden items-center justify-between px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs text-emerald-300">
+                    <span id="active-promo-text">Kode FROTH20 aktif</span>
+                    <button type="button" data-action="remove-promo" class="hover:text-white font-bold ml-2">&times;</button>
+                </div>
+            </div>
+
+            <!-- Totals -->
+            <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between text-white/65">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">Rp 0</span>
+                </div>
+                <div id="cart-discount-row" class="hidden justify-between text-emerald-400 font-medium">
+                    <span>Diskon Promo</span>
+                    <span id="cart-discount">- Rp 0</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                    <span class="font-display font-bold text-sm text-white">Total Pembayaran</span>
+                    <span id="cart-total" class="font-display font-extrabold text-xl" style="color: var(--accent);">Rp 0</span>
+                </div>
+            </div>
+
+            <button type="button" id="checkout-btn" data-action="checkout"
+                    class="w-full py-3.5 rounded-full font-display font-extrabold text-sm text-black shadow-lg hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
+                    style="background-color: var(--accent);">
+                <span>Checkout Sekarang</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         EVENT RSVP MODAL
+    ====================================================================== -->
+    <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-panel bg-[#16100C] rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border border-white/15 relative">
+            <button type="button" data-action="close-event-modal"
+                    class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.24em]" style="color: var(--accent);">
+                    Studio Session RSVP
+                </span>
+                <h3 id="modal-event-title" class="font-display font-extrabold text-xl text-white mt-1">
+                    Uji Matcha &amp; Cold Foam Lab
+                </h3>
+                <p id="modal-event-meta" class="text-xs text-white/60 mt-1">Sabtu, 14 Mei &bull; Studio Utama FROTH</p>
+            </div>
+
+            <form id="event-rsvp-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-white/75 mb-1">Nama Lengkap</label>
+                    <input id="rsvp-name" type="text" required placeholder="Masukkan namamu"
+                           class="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-white/40">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-white/75 mb-1">Email / WhatsApp</label>
+                    <input id="rsvp-contact" type="text" required placeholder="nama@email.com atau 0812..."
+                           class="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-white/40">
+                </div>
+                <button type="submit"
+                        class="w-full py-3.5 rounded-full font-display font-extrabold text-sm text-black shadow-lg hover:brightness-110 active:scale-95 transition-all"
+                        style="background-color: var(--accent);">
+                    Konfirmasi Reservasi Spot
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-notification"
+         class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-full bg-white text-black font-bold text-xs shadow-2xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300 flex items-center gap-2 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="toast-message">Berhasil ditambahkan</span>
+    </div>
+
+    <!-- Mobile 9:16 Sticky Bottom Action Bar -->
+    <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 px-4 py-3 bg-[#120D0A]/90 backdrop-blur-2xl border-t border-white/10 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+            <span id="mobile-bar-drink-name" class="block text-[11px] font-bold text-white truncate">Peach Tea • 16 oz</span>
+            <span id="mobile-bar-price" class="font-display font-extrabold text-base" style="color: var(--accent);">Rp 37.000</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-action="add-hero-cart"
+                    class="px-4 py-2.5 rounded-full text-xs font-extrabold text-black shadow-lg active:scale-95 transition-transform"
+                    style="background-color: var(--accent);">
+                + Pesan
+            </button>
+            <button type="button" data-action="toggle-cart" data-open="true"
+                    class="relative p-2.5 rounded-full glass-pill text-white active:scale-95 transition-transform"
+                    aria-label="Lihat Keranjang">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span id="mobile-bar-cart-count" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-white text-black text-[10px] font-extrabold flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT: ENGINE, PHYSICS CANVAS, LERP SCROLL & STATE
+    ====================================================================== -->
+    <script>
+        // -----------------------------------------------------------------
+        // 1. PRODUCT DATA & THEME DEFINITIONS (4 SIGNATURE DRINKS)
+        // -----------------------------------------------------------------
+        const DRINKS = [
+            {
+                id: 'peach-tea',
+                name: 'Peach Tea',
+                watermark: 'PEACH TEA',
+                category: 'TEA',
+                categoryTag: 'BOTANICAL INFUSION',
+                subtitle: 'Sun-Ripened White Peach & Oolong Mist',
+                description: 'Seduhan teh oolong dataran tinggi yang dikocok dingin bersama nektar persik matang, menghasilkan lapisan micro-foam lembut dengan aroma floral yang segar.',
+                notes: ['White Peach', 'Roasted Oolong', 'Velvet Foam'],
+                basePriceIDR: 32000,
+                isHot: false,
+                particleColor: '#FDBA74',
+                image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85',
+                thumb: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=240&q=80',
+                theme: {
+                    bgPrimary: '#1A0E07',
+                    bgSecondary: '#2E180B',
+                    accent: '#F4A261',
+                    accentGlow: 'rgba(244, 162, 97, 0.36)'
+                }
+            },
+            {
+                id: 'boba-green-tea',
+                name: 'Boba Green Tea',
+                watermark: 'MATCHA BOBA',
+                category: 'BOBA',
+                categoryTag: 'CEREMONIAL MATCHA',
+                subtitle: 'First-Harvest Uji Matcha & Brown Sugar Pearls',
+                description: 'Matcha ceremonial kelas pertama asal Uji yang dikocok hingga berbusa halus, berpadu dengan mutiara tapioka gula aren hangat dan susu segar.',
+                notes: ['Uji Matcha', 'Muscovado Boba', 'Silky Cream'],
+                basePriceIDR: 38000,
+                isHot: false,
+                particleColor: '#86EFAC',
+                image: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=900&q=85',
+                thumb: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=240&q=80',
+                theme: {
+                    bgPrimary: '#09140E',
+                    bgSecondary: '#11261B',
+                    accent: '#52B788',
+                    accentGlow: 'rgba(82, 183, 136, 0.34)'
+                }
+            },
+            {
+                id: 'artisan-latte',
+                name: 'Artisan Latte',
+                watermark: 'ARTISAN LATTE',
+                category: 'COFFEE',
+                categoryTag: 'VELVET MICRO-FOAM',
+                subtitle: 'Single-Origin Espresso & Caramelized Milk',
+                description: 'Ekstraksi espresso Arabika Flores dengan sentuhan cokelat gelap dan kacang panggang, disatukan dengan susu hangat bertekstur micro-foam mengilap.',
+                notes: ['Flores Arabica', 'Toasted Hazelnut', 'Dense Crema'],
+                basePriceIDR: 36000,
+                isHot: true,
+                particleColor: '#FDE68A',
+                image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=85',
+                thumb: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=240&q=80',
+                theme: {
+                    bgPrimary: '#160F0B',
+                    bgSecondary: '#291C14',
+                    accent: '#DDB892',
+                    accentGlow: 'rgba(221, 184, 146, 0.34)'
+                }
+            },
+            {
+                id: 'iced-americano',
+                name: 'Iced Americano',
+                watermark: 'AMERICANO',
+                category: 'COFFEE',
+                categoryTag: 'AERATED DARK ROAST',
+                subtitle: 'Double Ristretto & Chilled Mineral Crema',
+                description: 'Dua shot ristretto sangrai gelap yang dikocok cepat bersama es kristal untuk menciptakan crema keemasan yang bersih, tajam, dan menyegarkan.',
+                notes: ['Dark Cacao', 'Citrus Zest', 'Golden Crema'],
+                basePriceIDR: 29000,
+                isHot: false,
+                particleColor: '#F59E0B',
+                image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=85',
+                thumb: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=240&q=80',
+                theme: {
+                    bgPrimary: '#0E0907',
+                    bgSecondary: '#1D120D',
+                    accent: '#E09F3E',
+                    accentGlow: 'rgba(224, 159, 62, 0.32)'
+                }
+            }
+        ];
+
+        const CUSTOM_OPTIONS = {
+            sizes: [
+                { id: '12oz', label: '12 oz', desc: '12 oz (Petite)', addIDR: 0 },
+                { id: '16oz', label: '16 oz', desc: '16 oz (Regular)', addIDR: 5000 },
+                { id: '20oz', label: '20 oz', desc: '20 oz (Tall)', addIDR: 9000 }
+            ],
+            bases: [
+                { id: 'Signature', label: 'Signature Base', addIDR: 0 },
+                { id: 'Oat Milk', label: 'Oatside Milk', addIDR: 6000 },
+                { id: 'Fresh Milk', label: 'Fresh Dairy', addIDR: 3000 },
+                { id: 'Cold Brew Tea', label: 'Pure Cold Tea', addIDR: 0 }
+            ],
+            sweetness: ['0%', '25%', '50%', '100%', '125%'],
+            toppings: [
+                { id: 'Cheese Foam', label: 'Sea Salt Foam', addIDR: 6000 },
+                { id: 'Brown Boba', label: 'Brown Boba', addIDR: 5000 },
+                { id: 'Peach Jelly', label: 'Peach Jelly', addIDR: 5000 },
+                { id: 'Espresso Shot', label: '+1 Espresso', addIDR: 7000 }
+            ]
+        };
+
+        const PROMOS = [
+            {
+                code: 'FROTH20',
+                badge: 'NEW MEMBER',
+                title: 'First Sip Welcome',
+                desc: 'Nikmati potongan 20% untuk seluruh varian minuman artisan tanpa minimum pembelian.',
+                discountType: 'PERCENT',
+                value: 20
+            },
+            {
+                code: 'DUOFROTH',
+                badge: 'BUNDLE DEAL',
+                title: 'Artisan Duo Bundle',
+                desc: 'Potongan langsung Rp 15.000 ($1.00) untuk pembelian minimal 2 gelas ukuran apa saja.',
+                discountType: 'FIXED',
+                valueIDR: 15000,
+                minItems: 2
+            },
+            {
+                code: 'EXTRATOP',
+                badge: 'HAPPY HOUR',
+                title: 'Free Topping Hour',
+                desc: 'Gratis biaya extra topping senilai Rp 6.000 ($0.40) untuk racikan custom favoritmu.',
+                discountType: 'FIXED',
+                valueIDR: 6000,
+                minItems: 1
+            }
+        ];
+
+        const EVENTS = [
+            {
+                id: 'evt-1',
+                date: 'SABTU, 14 MEI • 15:00 WIB',
+                title: 'Uji Matcha & Cold Foam Lab',
+                location: 'FROTH Flagship Studio, Jakarta',
+                spots: 'Tersisa 6 kursi',
+                priceIDR: 125000,
+                image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'evt-2',
+                date: 'MINGGU, 22 MEI • 16:30 WIB',
+                title: 'Amber Sunset & Vinyl Tasting',
+                location: 'FROTH Listening Bar, Bandung',
+                spots: 'Tersisa 9 kursi',
+                priceIDR: 95000,
+                image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'evt-3',
+                date: 'SABTU, 28 MEI • 14:00 WIB',
+                title: 'Single-Origin Espresso Aerating',
+                location: 'FROTH Roastery Lab, Surabaya',
+                spots: 'Tersisa 4 kursi',
+                priceIDR: 150000,
+                image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // -----------------------------------------------------------------
+        // 2. APPLICATION STATE & HELPERS
+        // -----------------------------------------------------------------
+        const USD_RATE = 15500;
+
+        const state = {
+            activeDrinkIndex: 0,
+            currency: 'IDR',
+            menuFilter: 'ALL',
+            custom: {
+                size: '16oz',
+                base: 'Signature',
+                sweetness: '100%',
+                toppings: []
+            },
+            cart: [],
+            activePromo: null
+        };
+
+        function formatMoney(amountIDR) {
+            if (state.currency === 'USD') {
+                const usd = amountIDR / USD_RATE;
+                return `$${usd.toFixed(2)}`;
+            }
+            return `Rp ${Math.round(amountIDR).toLocaleString('id-ID')}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        function setCurrency(curr) {
+            state.currency = curr;
+            const btnIdr = document.getElementById('btn-curr-idr');
+            const btnUsd = document.getElementById('btn-curr-usd');
+            if (btnIdr && btnUsd) {
+                if (curr === 'IDR') {
+                    btnIdr.className = 'px-2.5 py-1 rounded-full transition-all duration-300 bg-white text-black shadow-sm';
+                    btnUsd.className = 'px-2.5 py-1 rounded-full transition-all duration-300 text-white/70 hover:text-white';
+                } else {
+                    btnUsd.className = 'px-2.5 py-1 rounded-full transition-all duration-300 bg-white text-black shadow-sm';
+                    btnIdr.className = 'px-2.5 py-1 rounded-full transition-all duration-300 text-white/70 hover:text-white';
+                }
+            }
+            updateHeroUI(false);
+            renderCustomizer();
+            renderPromoCards();
+            renderEventsGrid();
+            renderMenuGrid(false);
+            renderCart();
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (!drawer || !backdrop) return;
+            if (open) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function toggleMobileNav() {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        // -----------------------------------------------------------------
+        // 3. HERO STAGE, CAROUSEL & DYNAMIC THEME
+        // -----------------------------------------------------------------
+        function applyDrinkTheme(drink) {
+            const root = document.documentElement.style;
+            root.setProperty('--bg-primary', drink.theme.bgPrimary);
+            root.setProperty('--bg-secondary', drink.theme.bgSecondary);
+            root.setProperty('--accent', drink.theme.accent);
+            root.setProperty('--accent-glow', drink.theme.accentGlow);
+        }
+
+        function updateHeroUI(animateSlide = true, direction = 1) {
+            const drink = DRINKS[state.activeDrinkIndex];
+            applyDrinkTheme(drink);
+
+            const watermarkEl = document.getElementById('hero-watermark');
+            const catEl = document.getElementById('hero-category-tag');
+            const titleEl = document.getElementById('hero-title');
+            const subEl = document.getElementById('hero-subtitle');
+            const descEl = document.getElementById('hero-description');
+            const notesEl = document.getElementById('hero-notes');
+            const basePriceEl = document.getElementById('hero-base-price');
+            const imgEl = document.getElementById('hero-drink-img');
+            const blurEl = document.getElementById('hero-drink-blur');
+            const slideTrack = document.getElementById('hero-slide-track');
+
+            if (watermarkEl) watermarkEl.textContent = drink.watermark;
+            if (catEl) catEl.textContent = drink.categoryTag;
+            if (titleEl) titleEl.textContent = drink.name;
+            if (subEl) subEl.textContent = drink.subtitle;
+            if (descEl) descEl.textContent = drink.description;
+            if (basePriceEl) basePriceEl.textContent = formatMoney(drink.basePriceIDR);
+
+            if (notesEl) {
+                notesEl.innerHTML = drink.notes.map(note =>
+                    `<span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-white/80">${note}</span>`
+                ).join('');
+            }
+
+            if (animateSlide && slideTrack && imgEl && blurEl) {
+                slideTrack.style.transition = 'transform 0.22s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease';
+                slideTrack.style.transform = `translate3d(${-direction * 55}px, 0, 0) scale(0.92)`;
+                slideTrack.style.opacity = '0';
+
+                setTimeout(() => {
+                    imgEl.src = drink.image;
+                    imgEl.alt = drink.name;
+                    blurEl.src = drink.image;
+
+                    slideTrack.style.transition = 'none';
+                    slideTrack.style.transform = `translate3d(${direction * 65}px, 0, 0) scale(0.92)`;
+
+                    requestAnimationFrame(() => {
+                        slideTrack.style.transition = 'transform 0.58s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease';
+                        slideTrack.style.transform = 'translate3d(0, 0, 0) scale(1)';
+                        slideTrack.style.opacity = '1';
+                    });
+                }, 190);
+            } else if (imgEl && blurEl) {
+                imgEl.src = drink.image;
+                imgEl.alt = drink.name;
+                blurEl.src = drink.image;
+            }
+
+            renderHeroThumbnails();
+            updateCustomTotalDisplay();
+            spawnHeroBurst();
+        }
+
+        function renderHeroThumbnails() {
+            const container = document.getElementById('hero-thumbnails');
+            if (!container) return;
+            container.innerHTML = DRINKS.map((d, idx) => {
+                const active = idx === state.activeDrinkIndex;
+                return `
+                    <button type="button" data-action="select-drink" data-index="${idx}"
+                            class="group relative flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-full transition-all shrink-0 ${active ? 'bg-white/20 ring-2 ring-white/50 scale-105' : 'bg-white/5 hover:bg-white/10 opacity-70 hover:opacity-100'}">
+                        <img src="${d.thumb}" alt="${d.name}" class="w-7 h-7 sm:w-6 sm:h-6 rounded-full object-cover">
+                        <span class="text-xs font-semibold text-white hidden sm:inline">${d.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectDrink(index) {
+            if (index === state.activeDrinkIndex) return;
+            const direction = index > state.activeDrinkIndex ? 1 : -1;
+            state.activeDrinkIndex = index;
+            updateHeroUI(true, direction);
+        }
+
+        function nextDrink() {
+            state.activeDrinkIndex = (state.activeDrinkIndex + 1) % DRINKS.length;
+            updateHeroUI(true, 1);
+        }
+
+        function prevDrink() {
+            state.activeDrinkIndex = (state.activeDrinkIndex - 1 + DRINKS.length) % DRINKS.length;
+            updateHeroUI(true, -1);
+        }
+
+        // -----------------------------------------------------------------
+        // 4. INTERACTIVE DRINK CUSTOMIZER ("MAKE IT YOURS")
+        // -----------------------------------------------------------------
+        function calculateCustomPriceIDR() {
+            const drink = DRINKS[state.activeDrinkIndex];
+            let total = drink.basePriceIDR;
+
+            const sizeObj = CUSTOM_OPTIONS.sizes.find(s => s.id === state.custom.size);
+            if (sizeObj) total += sizeObj.addIDR;
+
+            const baseObj = CUSTOM_OPTIONS.bases.find(b => b.id === state.custom.base);
+            if (baseObj) total += baseObj.addIDR;
+
+            state.custom.toppings.forEach(topId => {
+                const topObj = CUSTOM_OPTIONS.toppings.find(t => t.id === topId);
+                if (topObj) total += topObj.addIDR;
+            });
+
+            return total;
+        }
+
+        function updateCustomTotalDisplay() {
+            const totalEl = document.getElementById('custom-total-price');
+            const sizeLabelEl = document.getElementById('custom-size-label');
+            const sweetLabelEl = document.getElementById('sweetness-label');
+
+            const sizeObj = CUSTOM_OPTIONS.sizes.find(s => s.id === state.custom.size);
+            if (sizeLabelEl && sizeObj) sizeLabelEl.textContent = sizeObj.desc;
+            if (sweetLabelEl) sweetLabelEl.textContent = `${state.custom.sweetness} ${state.custom.sweetness === '100%' ? 'Normal' : ''}`;
+            if (totalEl) totalEl.textContent = formatMoney(calculateCustomPriceIDR());
+
+            const mobileDrinkName = document.getElementById('mobile-bar-drink-name');
+            const mobileBarPrice = document.getElementById('mobile-bar-price');
+            if (mobileDrinkName) {
+                const activeDrink = DRINKS[state.activeDrinkIndex];
+                mobileDrinkName.textContent = `${activeDrink.name} • ${state.custom.size}`;
+            }
+            if (mobileBarPrice) {
+                mobileBarPrice.textContent = formatMoney(calculateCustomPriceIDR());
+            }
+        }
+
+        function renderCustomizer() {
+            const sizeContainer = document.getElementById('size-options');
+            const baseContainer = document.getElementById('base-options');
+            const sweetContainer = document.getElementById('sweetness-options');
+            const toppingContainer = document.getElementById('topping-options');
+
+            if (sizeContainer) {
+                sizeContainer.innerHTML = CUSTOM_OPTIONS.sizes.map(s => {
+                    const active = state.custom.size === s.id;
+                    return `
+                        <button type="button" data-action="set-size" data-value="${s.id}"
+                                class="py-2 px-2 rounded-2xl border text-center transition-all ${active ? 'bg-white text-black border-white font-bold shadow-md' : 'bg-white/5 border-white/10 text-white/75 hover:bg-white/10'}">
+                            <span class="block text-xs">${s.label}</span>
+                            <span class="block text-[10px] opacity-70">${s.addIDR === 0 ? 'Included' : '+' + formatMoney(s.addIDR)}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (baseContainer) {
+                baseContainer.innerHTML = CUSTOM_OPTIONS.bases.map(b => {
+                    const active = state.custom.base === b.id;
+                    return `
+                        <button type="button" data-action="set-base" data-value="${b.id}"
+                                class="py-2 px-3 rounded-2xl border text-left transition-all flex items-center justify-between ${active ? 'bg-white text-black border-white font-bold shadow-md' : 'bg-white/5 border-white/10 text-white/75 hover:bg-white/10'}">
+                            <span class="text-xs truncate">${b.label}</span>
+                            <span class="text-[10px] opacity-70 ml-1 shrink-0">${b.addIDR === 0 ? 'Free' : '+' + formatMoney(b.addIDR)}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (sweetContainer) {
+                sweetContainer.innerHTML = CUSTOM_OPTIONS.sweetness.map(sw => {
+                    const active = state.custom.sweetness === sw;
+                    return `
+                        <button type="button" data-action="set-sweetness" data-value="${sw}"
+                                class="py-2 rounded-xl border text-xs transition-all ${active ? 'bg-white text-black border-white font-bold' : 'bg-white/5 border-white/10 text-white/75 hover:bg-white/10'}">
+                            ${sw}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (toppingContainer) {
+                toppingContainer.innerHTML = CUSTOM_OPTIONS.toppings.map(t => {
+                    const active = state.custom.toppings.includes(t.id);
+                    return `
+                        <button type="button" data-action="toggle-topping" data-value="${t.id}"
+                                class="px-3 py-1.5 rounded-full border text-xs transition-all flex items-center gap-1.5 ${active ? 'bg-white text-black border-white font-bold' : 'bg-white/5 border-white/10 text-white/75 hover:bg-white/10'}">
+                            <span>${t.label}</span>
+                            <span class="text-[10px] opacity-70">+${formatMoney(t.addIDR)}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            updateCustomTotalDisplay();
+        }
+
+        function addHeroDrinkToCart() {
+            const drink = DRINKS[state.activeDrinkIndex];
+            const unitPriceIDR = calculateCustomPriceIDR();
+            const customSummary = [
+                state.custom.size,
+                state.custom.base,
+                `Gula ${state.custom.sweetness}`,
+                ...(state.custom.toppings.length ? state.custom.toppings : [])
+            ].join(' • ');
+
+            addItemToCart({
+                key: `${drink.id}-${customSummary}`,
+                drinkId: drink.id,
+                name: drink.name,
+                thumb: drink.thumb,
+                summary: customSummary,
+                unitPriceIDR
+            });
+        }
+
+        // -----------------------------------------------------------------
+        // 5. PROMO CARDS & EVENTS SECTION
+        // -----------------------------------------------------------------
+        function renderPromoCards() {
+            const grid = document.getElementById('promo-grid');
+            if (!grid) return;
+            grid.innerHTML = PROMOS.map((p, idx) => `
+                <div class="scroll-pop glass-panel rounded-3xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden group"
+                     style="transition-delay: ${idx * 120}ms;">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest text-black"
+                                  style="background-color: var(--accent);">
+                                ${p.badge}
+                            </span>
+                            <span class="font-mono text-xs font-bold text-white/80 bg-white/10 px-3 py-1 rounded-full border border-white/10">
+                                ${p.code}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-white">${p.title}</h3>
+                        <p class="text-xs sm:text-sm text-white/65 leading-relaxed">${p.desc}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-center gap-2.5">
+                        <button type="button" data-action="copy-promo" data-code="${p.code}"
+                                class="flex-1 py-2.5 px-4 rounded-full glass-pill hover:bg-white/15 text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin Kode</span>
+                        </button>
+                        <button type="button" data-action="use-promo" data-code="${p.code}"
+                                class="py-2.5 px-4 rounded-full text-xs font-extrabold text-black hover:brightness-110 transition-all"
+                                style="background-color: var(--accent);">
+                            Pakai
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+            observeScrollRevealElements();
+        }
+
+        function renderEventsGrid() {
+            const grid = document.getElementById('events-grid');
+            if (!grid) return;
+            grid.innerHTML = EVENTS.map((ev, idx) => `
+                <article class="scroll-pop glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group"
+                         style="transition-delay: ${idx * 120}ms;">
+                    <div>
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="${ev.image}" alt="${ev.title}"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#120D0A] via-black/30 to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/60 backdrop-blur-md text-white border border-white/15">
+                                ${ev.spots}
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">
+                                ${ev.date}
+                            </span>
+                            <h3 class="font-display font-extrabold text-lg text-white leading-snug">
+                                ${ev.title}
+                            </h3>
+                            <p class="text-xs text-white/60 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>${ev.location}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-widest text-white/45">Tiket Sesi</span>
+                            <span class="font-display font-extrabold text-base text-white">${formatMoney(ev.priceIDR)}</span>
+                        </div>
+                        <button type="button" data-action="open-event-modal" data-event-id="${ev.id}"
+                                class="px-4 py-2.5 rounded-full text-xs font-extrabold text-black hover:brightness-110 active:scale-95 transition-all"
+                                style="background-color: var(--accent);">
+                            Reservasi Spot
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+            observeScrollRevealElements();
+        }
+
+        function openEventModal(eventId) {
+            const ev = EVENTS.find(e => e.id === eventId);
+            const modal = document.getElementById('event-modal');
+            if (!ev || !modal) return;
+            document.getElementById('modal-event-title').textContent = ev.title;
+            document.getElementById('modal-event-meta').textContent = `${ev.date} • ${ev.location}`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEventModal() {
+            const modal = document.getElementById('event-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // -----------------------------------------------------------------
+        // 6. MENU GRID & SCROLL-LINKED LERP ANIMATION
+        // -----------------------------------------------------------------
+        function setMenuFilter(filter) {
+            state.menuFilter = filter;
+            document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+                const isMatch = btn.dataset.filter === filter;
+                btn.className = isMatch
+                    ? 'menu-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-white text-black shadow-md'
+                    : 'menu-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all glass-pill text-white/75 hover:text-white';
+            });
+            renderMenuGrid(true);
+        }
+
+        function renderMenuGrid(reanimate = false) {
+            const grid = document.getElementById('menu-grid');
+            if (!grid) return;
+            const filtered = state.menuFilter === 'ALL'
+                ? DRINKS
+                : DRINKS.filter(d => d.category === state.menuFilter);
+
+            grid.innerHTML = filtered.map((drink, idx) => {
+                const drinkGlobalIdx = DRINKS.findIndex(d => d.id === drink.id);
+                return `
+                    <div class="menu-lerp-card glass-panel rounded-3xl p-5 flex flex-col justify-between group will-change-transform"
+                         data-stagger="${idx}">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-white/5 text-white/75">
+                                    ${drink.category}
+                                </span>
+                                <button type="button" data-action="preview-drink" data-index="${drinkGlobalIdx}"
+                                        class="text-[11px] font-semibold text-white/60 hover:text-white underline underline-offset-4">
+                                    Lihat 3D
+                                </button>
+                            </div>
+
+                            <!-- Seamless Feathered Product Image -->
+                            <div data-action="preview-drink" data-index="${drinkGlobalIdx}"
+                                 class="relative h-56 my-2 flex items-center justify-center cursor-pointer">
+                                <div class="absolute inset-6 rounded-full blur-2xl opacity-35 transition-opacity group-hover:opacity-65"
+                                     style="background-color: ${drink.theme.accent};"></div>
+                                <img src="${drink.image}" alt="${drink.name}"
+                                     class="seamless-card-mask relative w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
+                            </div>
+
+                            <div class="space-y-1.5 mt-2">
+                                <h3 class="font-display font-extrabold text-xl text-white">${drink.name}</h3>
+                                <p class="text-xs text-white/60 line-clamp-2">${drink.subtitle}</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-2">
+                            <span class="font-display font-extrabold text-lg" style="color: ${drink.theme.accent};">
+                                ${formatMoney(drink.basePriceIDR)}
+                            </span>
+                            <button type="button" data-action="quick-add-menu" data-id="${drink.id}"
+                                    class="px-4 py-2 rounded-full text-xs font-extrabold text-black hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5"
+                                    style="background-color: ${drink.theme.accent};">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Pesan</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+
+            if (reanimate) {
+                grid.querySelectorAll('.menu-lerp-card').forEach((card, i) => {
+                    card.dataset.lerpProgress = '0';
+                    card.style.opacity = '0';
+                    card.style.transform = `translate3d(0, ${44 + i * 12}px, 0) scale(0.92)`;
+                    card.style.filter = 'blur(6px)';
+                });
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 7. SLIDE-OVER CART & PROMO ENGINE
+        // -----------------------------------------------------------------
+        function addItemToCart(item) {
+            const existing = state.cart.find(c => c.key === item.key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ ...item, qty: 1 });
+            }
+            renderCart();
+            showToast(`${item.name} ditambahkan ke pesanan`);
+        }
+
+        function updateCartQty(index, delta) {
+            if (!state.cart[index]) return;
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) {
+                state.cart.splice(index, 1);
+            }
+            renderCart();
+        }
+
+        function applyPromoCode(rawCode) {
+            const code = (rawCode || '').trim().toUpperCase();
+            if (!code) return;
+            const found = PROMOS.find(p => p.code === code);
+            if (!found) {
+                showToast('Kode promo tidak ditemukan');
+                return;
+            }
+            state.activePromo = found;
+            const input = document.getElementById('cart-promo-input');
+            if (input) input.value = found.code;
+            renderCart();
+            showToast(`Promo ${found.code} berhasil diterapkan!`);
+        }
+
+        function removePromoCode() {
+            state.activePromo = null;
+            const input = document.getElementById('cart-promo-input');
+            if (input) input.value = '';
+            renderCart();
+        }
+
+        function calculatePromoDiscountIDR(subtotalIDR, totalQty) {
+            if (!state.activePromo || subtotalIDR <= 0) return 0;
+            if (state.activePromo.minItems && totalQty < state.activePromo.minItems) {
+                return 0;
+            }
+            if (state.activePromo.discountType === 'PERCENT') {
+                return Math.round(subtotalIDR * (state.activePromo.value / 100));
+            }
+            return Math.min(subtotalIDR, state.activePromo.valueIDR || 0);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const countBadge = document.getElementById('cart-count-badge');
+            const mobileCartBadge = document.getElementById('mobile-bar-cart-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const discountRow = document.getElementById('cart-discount-row');
+            const discountEl = document.getElementById('cart-discount');
+            const totalEl = document.getElementById('cart-total');
+            const promoPill = document.getElementById('active-promo-pill');
+            const promoText = document.getElementById('active-promo-text');
+
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            if (countBadge) countBadge.textContent = totalQty;
+            if (mobileCartBadge) mobileCartBadge.textContent = totalQty;
+
+            const subtotalIDR = state.cart.reduce((sum, item) => sum + item.unitPriceIDR * item.qty, 0);
+            const discountIDR = calculatePromoDiscountIDR(subtotalIDR, totalQty);
+            const finalTotalIDR = Math.max(0, subtotalIDR - discountIDR);
+
+            if (promoPill && promoText) {
+                if (state.activePromo) {
+                    promoPill.classList.remove('hidden');
+                    promoPill.classList.add('flex');
+                    const needMore = state.activePromo.minItems && totalQty < state.activePromo.minItems;
+                    promoText.textContent = needMore
+                        ? `${state.activePromo.code} (Min. ${state.activePromo.minItems} gelas)`
+                        : `Voucher ${state.activePromo.code} aktif`;
+                } else {
+                    promoPill.classList.add('hidden');
+                    promoPill.classList.remove('flex');
+                }
+            }
+
+            if (subtotalEl) subtotalEl.textContent = formatMoney(subtotalIDR);
+            if (discountRow && discountEl) {
+                if (discountIDR > 0) {
+                    discountRow.classList.remove('hidden');
+                    discountRow.classList.add('flex');
+                    discountEl.textContent = `- ${formatMoney(discountIDR)}`;
+                } else {
+                    discountRow.classList.add('hidden');
+                    discountRow.classList.remove('flex');
+                }
+            }
+            if (totalEl) totalEl.textContent = formatMoney(finalTotalIDR);
+
+            if (!container) return;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3 text-white/50">
+                        <i data-lucide="cup-soda" class="w-10 h-10 opacity-40"></i>
+                        <p class="font-display font-bold text-sm text-white/75">Keranjang masih kosong</p>
+                        <p class="text-xs max-w-[220px]">Racik minuman pilihanmu di panggung utama atau pilih dari menu.</p>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = state.cart.map((item, idx) => `
+                <div class="glass-panel rounded-2xl p-3.5 flex items-center gap-3.5">
+                    <img src="${item.thumb}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-display font-bold text-sm text-white truncate">${item.name}</h4>
+                        <p class="text-[11px] text-white/55 truncate">${item.summary}</p>
+                        <span class="block font-display font-bold text-xs mt-1" style="color: var(--accent);">
+                            ${formatMoney(item.unitPriceIDR * item.qty)}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white/5 rounded-full p-1 border border-white/10">
+                        <button type="button" data-action="cart-qty" data-index="${idx}" data-delta="-1"
+                                class="w-6 h-6 rounded-full hover:bg-white/15 flex items-center justify-center text-xs font-bold text-white">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button type="button" data-action="cart-qty" data-index="${idx}" data-delta="1"
+                                class="w-6 h-6 rounded-full hover:bg-white/15 flex items-center justify-center text-xs font-bold text-white">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleCheckout() {
+            if (state.cart.length === 0) {
+                showToast('Tambahkan minuman terlebih dahulu');
+                return;
+            }
+            const orderCode = 'FRT-' + Math.floor(1000 + Math.random() * 9000);
+            state.cart = [];
+            state.activePromo = null;
+            renderCart();
+            toggleCart(false);
+            showToast(`Pesanan #${orderCode} diterima barista!`);
+        }
+
+        // -----------------------------------------------------------------
+        // 8. HTML5 PHYSICS CANVAS (OPTICAL DROPLETS & WARM STEAM) & GESTURES
+        // -----------------------------------------------------------------
+        const physicsParticles = [];
+
+        function spawnHeroBurst(originX = null, originY = null, count = 16) {
+            const canvas = document.getElementById('physics-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const cx = originX !== null ? originX : rect.width * 0.5;
+            const cy = originY !== null ? originY : rect.height * 0.5;
+            const drink = DRINKS[state.activeDrinkIndex];
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const speed = drink.isHot ? (0.6 + Math.random() * 1.4) : (2.2 + Math.random() * 4.2);
+                physicsParticles.push({
+                    x: cx + (Math.random() - 0.5) * 36,
+                    y: cy + (Math.random() - 0.5) * 36,
+                    vx: Math.cos(angle) * speed,
+                    vy: drink.isHot ? -Math.abs(speed) - 0.6 : Math.sin(angle) * speed - 1.5,
+                    radius: drink.isHot ? (8 + Math.random() * 14) : (2 + Math.random() * 3.5),
+                    life: 1,
+                    decay: drink.isHot ? (0.012 + Math.random() * 0.01) : (0.022 + Math.random() * 0.015),
+                    isSteam: drink.isHot,
+                    color: drink.particleColor
+                });
+            }
+        }
+
+        function initHeroInteractionsAndPhysics() {
+            const stage = document.getElementById('hero-stage');
+            const tiltWrapper = document.getElementById('hero-tilt-wrapper');
+            const canvas = document.getElementById('physics-canvas');
+            if (!stage || !canvas) return;
+
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                const rect = stage.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            let isDragging = false;
+            let startX = 0;
+            let dragDeltaX = 0;
+
+            stage.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button')) return;
+                isDragging = true;
+                startX = e.clientX;
+                dragDeltaX = 0;
+                const rect = stage.getBoundingClientRect();
+                spawnHeroBurst(e.clientX - rect.left, e.clientY - rect.top, 12);
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                const rect = stage.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0 && tiltWrapper) {
+                    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+                    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+                    if (Math.abs(relX) < 1.2 && Math.abs(relY) < 1.2) {
+                        const rotY = relX * 16;
+                        const rotX = -relY * 14;
+                        tiltWrapper.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(${dragDeltaX * 0.25}px, 0, 0)`;
+                    }
+                }
+
+                if (isDragging) {
+                    dragDeltaX = e.clientX - startX;
+                }
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                if (Math.abs(dragDeltaX) > 45) {
+                    if (dragDeltaX < 0) nextDrink();
+                    else prevDrink();
+                }
+                dragDeltaX = 0;
+                if (tiltWrapper) {
+                    tiltWrapper.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+                }
+            });
+
+            // Ambient steam emitter for Artisan Latte
+            setInterval(() => {
+                const activeDrink = DRINKS[state.activeDrinkIndex];
+                if (activeDrink && activeDrink.isHot && document.visibilityState === 'visible') {
+                    const rect = stage.getBoundingClientRect();
+                    spawnHeroBurst(rect.width * 0.5, rect.height * 0.36, 2);
+                }
+            }, 420);
+
+            function renderPhysicsLoop() {
+                const rect = stage.getBoundingClientRect();
+                ctx.clearRect(0, 0, rect.width, rect.height);
+
+                for (let i = physicsParticles.length - 1; i >= 0; i--) {
+                    const p = physicsParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (!p.isSteam) {
+                        p.vy += 0.14; // gravity for cold droplets
+                    } else {
+                        p.vx += Math.sin(p.y * 0.04) * 0.03;
+                        p.radius += 0.12;
+                    }
+                    p.life -= p.decay;
+
+                    if (p.life <= 0) {
+                        physicsParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.life * (p.isSteam ? 0.26 : 0.85));
+                    if (p.isSteam) {
+                        const grad = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.radius);
+                        grad.addColorStop(0, 'rgba(255, 248, 235, 0.7)');
+                        grad.addColorStop(1, 'rgba(255, 248, 235, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.beginPath();
+                        ctx.arc(p.x - p.radius * 0.3, p.y - p.radius * 0.3, p.radius * 0.35, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(renderPhysicsLoop);
+            }
+
+            requestAnimationFrame(renderPhysicsLoop);
+        }
+
+        // -----------------------------------------------------------------
+        // 9. SCROLL REVEAL (FADE-IN, POP-IN, COUNT-UP & BUTTERY LERP MENU)
+        // -----------------------------------------------------------------
+        let sectionRevealObserver = null;
+
+        function observeScrollRevealElements() {
+            if (!sectionRevealObserver) {
+                sectionRevealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-revealed');
+                            sectionRevealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.14 });
+            }
+
+            document.querySelectorAll('.scroll-fade:not(.is-revealed), .scroll-pop:not(.is-revealed)').forEach(el => {
+                sectionRevealObserver.observe(el);
+            });
+        }
+
+        function initCraftScrollObserver() {
+            const grid = document.getElementById('craft-metrics-grid');
+            if (!grid) return;
+            let animated = false;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        animated = true;
+                        const cards = grid.querySelectorAll('.craft-metric-card');
+                        cards.forEach(card => {
+                            card.classList.remove('opacity-0', 'translate-y-10', 'scale-90');
+                            card.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+                        });
+
+                        // easeOutExpo count-up
+                        const nums = grid.querySelectorAll('.count-up-num');
+                        const duration = 1600;
+                        const startTime = performance.now();
+
+                        function updateCounts(now) {
+                            const elapsed = now - startTime;
+                            const t = Math.min(1, elapsed / duration);
+                            const ease = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+
+                            nums.forEach(el => {
+                                const target = parseInt(el.dataset.target || '0', 10);
+                                const pad = parseInt(el.dataset.pad || '0', 10);
+                                const suffix = el.dataset.suffix || '';
+                                const current = Math.round(target * ease);
+                                const formatted = pad > 0 ? String(current).padStart(pad, '0') : String(current);
+                                el.textContent = formatted + suffix;
+                            });
+
+                            if (t < 1) requestAnimationFrame(updateCounts);
+                        }
+
+                        requestAnimationFrame(updateCounts);
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            observer.observe(grid);
+        }
+
+        function initButteryScrollLoop() {
+            const headerEl = document.getElementById('menu-header-lerp');
+            const filterEl = document.getElementById('menu-filter-lerp');
+
+            function lerp(start, end, factor) {
+                return start + (end - start) * factor;
+            }
+
+            function computeVisibilityTarget(el, offsetBonus = 0) {
+                if (!el) return 1;
+                const rect = el.getBoundingClientRect();
+                const vh = window.innerHeight || 800;
+                const triggerStart = vh * 0.96 - offsetBonus;
+                const triggerEnd = vh * 0.58 - offsetBonus;
+                if (rect.top >= triggerStart) return 0;
+                if (rect.top <= triggerEnd) return 1;
+                return (triggerStart - rect.top) / (triggerStart - triggerEnd);
+            }
+
+            function applyButteryStyle(el, progress) {
+                if (!el) return;
+                const p = Math.max(0, Math.min(1, progress));
+                const translateY = (1 - p) * 38;
+                const scale = 0.93 + p * 0.07;
+                const blur = (1 - p) * 5;
+                el.style.opacity = p.toFixed(3);
+                el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+                el.style.filter = blur < 0.15 ? 'none' : `blur(${blur.toFixed(2)}px)`;
+            }
+
+            let headerProg = 0;
+            let filterProg = 0;
+
+            function tick() {
+                const targetHeader = computeVisibilityTarget(headerEl, 0);
+                headerProg = lerp(headerProg, targetHeader, 0.12);
+                applyButteryStyle(headerEl, headerProg);
+
+                const targetFilter = computeVisibilityTarget(filterEl, 20);
+                filterProg = lerp(filterProg, targetFilter, 0.12);
+                applyButteryStyle(filterEl, filterProg);
+
+                document.querySelectorAll('.menu-lerp-card').forEach((card, idx) => {
+                    const current = parseFloat(card.dataset.lerpProgress || '0');
+                    const target = computeVisibilityTarget(card, idx * 24);
+                    const next = lerp(current, target, 0.11);
+                    card.dataset.lerpProgress = next.toFixed(4);
+                    applyButteryStyle(card, next);
+                });
+
+                requestAnimationFrame(tick);
+            }
+
+            requestAnimationFrame(tick);
+        }
+
+        // -----------------------------------------------------------------
+        // 10. GLOBAL EVENT DELEGATION & BOOTSTRAP
+        // -----------------------------------------------------------------
+        function initGlobalDelegation() {
+            document.addEventListener('click', (e) => {
+                const actionEl = e.target.closest('[data-action]');
+                if (!actionEl) return;
+
+                const action = actionEl.dataset.action;
+
+                switch (action) {
+                    case 'set-currency':
+                        setCurrency(actionEl.dataset.currency);
+                        break;
+                    case 'toggle-cart':
+                        toggleCart(actionEl.dataset.open === 'true');
+                        break;
+                    case 'toggle-mobile-nav':
+                        toggleMobileNav();
+                        break;
+                    case 'close-mobile-nav': {
+                        const drawer = document.getElementById('mobile-nav-drawer');
+                        if (drawer) drawer.classList.add('hidden');
+                        break;
+                    }
+                    case 'prev-drink':
+                        prevDrink();
+                        break;
+                    case 'next-drink':
+                        nextDrink();
+                        break;
+                    case 'select-drink':
+                        selectDrink(parseInt(actionEl.dataset.index, 10));
+                        break;
+                    case 'set-size':
+                        state.custom.size = actionEl.dataset.value;
+                        renderCustomizer();
+                        break;
+                    case 'set-base':
+                        state.custom.base = actionEl.dataset.value;
+                        renderCustomizer();
+                        break;
+                    case 'set-sweetness':
+                        state.custom.sweetness = actionEl.dataset.value;
+                        renderCustomizer();
+                        break;
+                    case 'toggle-topping': {
+                        const val = actionEl.dataset.value;
+                        const exists = state.custom.toppings.includes(val);
+                        state.custom.toppings = exists
+                            ? state.custom.toppings.filter(t => t !== val)
+                            : [...state.custom.toppings, val];
+                        renderCustomizer();
+                        break;
+                    }
+                    case 'add-hero-cart':
+                        addHeroDrinkToCart();
+                        break;
+                    case 'copy-promo': {
+                        const code = actionEl.dataset.code;
+                        const tempInput = document.createElement('input');
+                        tempInput.value = code;
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tempInput);
+                        showToast(`Kode promo ${code} disalin!`);
+                        break;
+                    }
+                    case 'use-promo':
+                        applyPromoCode(actionEl.dataset.code);
+                        toggleCart(true);
+                        break;
+                    case 'apply-promo-input': {
+                        const input = document.getElementById('cart-promo-input');
+                        if (input) applyPromoCode(input.value);
+                        break;
+                    }
+                    case 'remove-promo':
+                        removePromoCode();
+                        break;
+                    case 'open-event-modal':
+                        openEventModal(actionEl.dataset.eventId);
+                        break;
+                    case 'close-event-modal':
+                        closeEventModal();
+                        break;
+                    case 'filter-menu':
+                        setMenuFilter(actionEl.dataset.filter);
+                        break;
+                    case 'preview-drink': {
+                        const idx = parseInt(actionEl.dataset.index, 10);
+                        selectDrink(idx);
+                        document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' });
+                        break;
+                    }
+                    case 'quick-add-menu': {
+                        const drink = DRINKS.find(d => d.id === actionEl.dataset.id);
+                        if (drink) {
+                            addItemToCart({
+                                key: `${drink.id}-default`,
+                                drinkId: drink.id,
+                                name: drink.name,
+                                thumb: drink.thumb,
+                                summary: '16 oz • Signature • Gula 100%',
+                                unitPriceIDR: drink.basePriceIDR + 5000
+                            });
+                        }
+                        break;
+                    }
+                    case 'cart-qty':
+                        updateCartQty(parseInt(actionEl.dataset.index, 10), parseInt(actionEl.dataset.delta, 10));
+                        break;
+                    case 'checkout':
+                        handleCheckout();
+                        break;
+                }
+            });
+
+            const rsvpForm = document.getElementById('event-rsvp-form');
+            if (rsvpForm) {
+                rsvpForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('rsvp-name')?.value || 'Tamu';
+                    closeEventModal();
+                    rsvpForm.reset();
+                    showToast(`Reservasi terkonfirmasi untuk ${name}!`);
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHeroUI(false);
+            renderCustomizer();
+            renderPromoCards();
+            renderEventsGrid();
+            renderMenuGrid(false);
+            renderCart();
+            initHeroInteractionsAndPhysics();
+            observeScrollRevealElements();
+            initCraftScrollObserver();
+            initButteryScrollLoop();
+            initGlobalDelegation();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
